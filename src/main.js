@@ -1,16 +1,16 @@
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import createPersistedState from 'pinia-persistedstate'
-import { EncryptStorageNoble } from 'encrypt-storage'
-import vuetify from '@/plugins/vuetify'
-import App from './App.vue'
-import router from './router'
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import createPersistedState from 'pinia-persistedstate';
+import { EncryptStorageNoble } from 'encrypt-storage';
+import vuetify from '@/plugins/vuetify';
+import App from './App.vue';
+import router from './router';
 
 const encryptStorage = new EncryptStorageNoble(import.meta.env.VITE_APP_CACHE_SECRET, {
   storageType: 'localStorage',
-})
+});
 
-const app = createApp(App)
+const app = createApp(App);
 
 app
   .use(createPinia())
@@ -29,4 +29,4 @@ app
       }),
     ),
   )
-  .mount('#app')
+  .mount('#app');

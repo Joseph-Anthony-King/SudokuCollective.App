@@ -28,8 +28,24 @@ npm install
 ### Compile and Hot-Reload for Development
 
 ```sh
-npm run dev
+npm run serve
 ```
+
+Open the app at the URL printed by Vite. In browser DevTools, enable JavaScript
+source maps and look for the original files under **Sources** (Chrome/Edge) or
+**Debugger** (Firefox).
+
+### Build for Local Debugging
+
+```sh
+npm run build:dev
+npm run preview
+```
+
+The development-mode build includes source maps so browser DevTools can show
+the original Vue and JavaScript files. These maps include source content, so
+use this build only in trusted development environments. `build:dev` is still
+a Vite build, not the hot-reloading development server.
 
 ### Compile and Minify for Production
 
@@ -41,6 +57,12 @@ npm run build
 
 ```sh
 npm run test:unit
+```
+
+For the interactive Vitest UI, run:
+
+```sh
+npm run test:unit-ui
 ```
 
 ### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
