@@ -20,6 +20,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@mdi/font": "^7.4.47",
     "encrypt-storage": "^3.0.4",
     "pinia": "^4.0.3",
     "pinia-persistedstate": "^0.1.2",
