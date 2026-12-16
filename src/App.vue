@@ -1,46 +1,20 @@
 <template>
-  <h1>{{ getMessage }}</h1>
-  <h1>
-    {{ message }}
-  </h1>
+  <v-app :theme="theme">
+    <v-toolbar>
+      <v-toolbar-title>Vue Sudoku</v-toolbar-title>
+      <v-btn @click="toggleTheme">
+        Switch to {{ theme === 'light' ? 'dark' : 'light' }} mode
+      </v-btn>
+    </v-toolbar>
+    <router-view />
+  </v-app>
 </template>
 
 <script setup lang="js">
-import { onMounted, ref, computed } from 'vue'
-import { useAdminStore } from '@/stores/adminStore'
+  import { ref } from 'vue';
 
-const adminStore = useAdminStore()
-const message = ref('Vue Sudoku')
-const updateMessageStrings = [
-  'Vue Sudoku',
-  'Vue Sudoku.',
-  'Vue Sudoku..',
-  'Vue Sudoku...',
-  'Vue Sudoku... Coming Soon!',
-]
-let index = 1
-
-const getMessage = computed(() => adminStore.getMessage())
-
-const updateMessage = () => {
-  setInterval(() => {
-    message.value = updateMessageStrings[index]
-    index = index === updateMessageStrings.length - 1 ? 0 : index + 1
-  }, 1000)
-}
-
-onMounted(async () => {
-  updateMessage()
-  try {
-    await adminStore.initializeStoreAsync()
-  } catch (error) {
-    console.error('Unable to initialize the admin store', error)
-  }
-})
+  const theme = ref('light');
+  const toggleTheme = () => {
+    theme.value = theme.value === 'light' ? 'dark' : 'light';
+  };
 </script>
-
-<style scoped>
-h1 {
-  margin-left: 1rem;
-}
-</style>

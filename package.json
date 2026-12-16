@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "serve": "vite",
-    "serve:dev": "vite --mode development",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "test:unit": "vitest",
+    "test:unit-ui": "vitest --ui",
+    "test:unit-coverage": "vitest run --coverage",
     "prepare": "cypress install",
     "test:e2e": "start-server-and-test preview http://localhost:4173 'cypress run --e2e'",
     "test:e2e:dev": "start-server-and-test 'vite dev --port 4173' http://localhost:4173 'cypress open --e2e'",
@@ -19,19 +20,22 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@mdi/font": "^7.4.47",
     "encrypt-storage": "^3.0.4",
     "pinia": "^4.0.3",
     "pinia-persistedstate": "^0.1.2",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1",
+    "vue3-toastify": "^0.2.9",
     "vuetify": "^4.3.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vitejs/plugin-vue-jsx": "^5.1.6",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "4.1.12",
     "@vitest/eslint-plugin": "^1.6.27",
+    "@vitest/ui": "4.1.12",
     "@vue/test-utils": "^2.5.0",
     "cypress": "^16.0.0",
     "eslint": "^10.10.0",
@@ -47,7 +51,7 @@
     "start-server-and-test": "^3.0.12",
     "vite": "^8.2.2",
     "vite-plugin-vue-devtools": "^8.2.1",
-    "vitest": "^4.1.11",
+    "vitest": "4.1.12",
     "vue-eslint-parser": "^10.4.1",
     "vue-tsc": "^3.3.14"
   },
