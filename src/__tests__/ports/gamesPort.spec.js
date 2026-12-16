@@ -43,13 +43,20 @@ const methods = [
     path: 'api/v1/games/23/deleteMyGame',
     payload: {},
   },
+  {
+    name: 'checkGameAsync',
+    invoke: (port, forced) => port.checkGameAsync({ id: 23, sudokuCells: cells }, forced),
+    method: 'PUT',
+    path: 'api/v1/games/23/Check',
+    payload: { sudokuCells: cells },
+  },
 ];
 
 describe('GamesPort', () => {
   let GamesPort;
 
   beforeEach(async () => {
-    vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.test/');
+    vi.stubEnv('VITE_APP_API_URL', 'https://api.example.test/');
     vi.stubEnv('VITE_APP_LICENSE', 'request-license');
     vi.stubEnv('VITE_APP_ID', '42');
     vi.stubEnv('NODE_ENV', 'production');
@@ -147,6 +154,16 @@ describe('GamesPort', () => {
       description: 'a missing delete id',
       invoke: (port) => port.deleteMyGameAsync(null),
       message: 'No gameId provided for deleteMyGameAsync',
+    },
+    {
+      description: 'missing check data',
+      invoke: (port) => port.checkGameAsync(null),
+      message: 'No data provided for checkGameAsync',
+    },
+    {
+      description: 'an incomplete check board',
+      invoke: (port) => port.checkGameAsync({ id: 23, sudokuCells: cells.slice(0, 80) }),
+      message: 'Invalid number of sudoku cells provided for checkGameAsync',
     },
   ])('returns a validation error for $description', async ({ invoke, message }) => {
     await expect(invoke(GamesPort)).resolves.toEqual(new Error(message));
