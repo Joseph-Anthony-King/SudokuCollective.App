@@ -35,6 +35,9 @@ Open the app at the URL printed by Vite. In browser DevTools, enable JavaScript
 source maps and look for the original files under **Sources** (Chrome/Edge) or
 **Debugger** (Firefox).
 
+Use the toolbar button to switch between light and dark modes. The selection
+lasts until the page is reloaded.
+
 ### Build for Local Debugging
 
 ```sh

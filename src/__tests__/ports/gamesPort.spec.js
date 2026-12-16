@@ -11,30 +11,35 @@ const methods = [
   {
     name: 'createGameAsync',
     invoke: (port, forced) => port.createGameAsync(3, forced),
+    method: 'POST',
     path: 'api/v1/games',
     payload: { difficultyLevel: 3 },
   },
   {
     name: 'getMyGameAsync',
     invoke: (port, forced) => port.getMyGameAsync(23, forced),
-    path: 'api/v1/games/23/getMyGames',
+    method: 'POST',
+    path: 'api/v1/games/23/getMyGame',
     payload: {},
   },
   {
     name: 'getMyGamesAsync',
     invoke: (port, forced) => port.getMyGamesAsync(forced),
+    method: 'POST',
     path: 'api/v1/games/getMyGames',
     payload: {},
   },
   {
     name: 'updateMyGameAsync',
     invoke: (port, forced) => port.updateMyGameAsync({ id: 23, sudokuCells: cells }, forced),
+    method: 'PUT',
     path: 'api/v1/games/23/updateMyGame',
     payload: { sudokuCells: cells },
   },
   {
     name: 'deleteMyGameAsync',
     invoke: (port, forced) => port.deleteMyGameAsync(23, forced),
+    method: 'DELETE',
     path: 'api/v1/games/23/deleteMyGame',
     payload: {},
   },
@@ -63,7 +68,7 @@ describe('GamesPort', () => {
     vi.unstubAllEnvs();
   });
 
-  describe.each(methods)('$name', ({ invoke, path, payload }) => {
+  describe.each(methods)('$name', ({ invoke, method, path, payload }) => {
     it('sends the authenticated request and returns the axios response', async () => {
       const response = { data: { id: 23 } };
       vi.mocked(axios).mockResolvedValue(response);
@@ -71,7 +76,7 @@ describe('GamesPort', () => {
       await expect(invoke(GamesPort)).resolves.toBe(response);
       expect(axios).toHaveBeenCalledOnce();
       expect(axios).toHaveBeenCalledWith({
-        method: 'POST',
+        method,
         url: `https://api.example.test/${path}`,
         headers: {
           accept: 'application/json',

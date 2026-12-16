@@ -141,7 +141,7 @@ export class GamesPort {
       const url = GamesPortEndpoints.updateMyGameEndpoint.replace('{{id}}', data.id);
 
       const config = {
-        method: 'POST',
+        method: 'PUT',
         url,
         headers: {
           accept: 'application/json',
@@ -183,7 +183,7 @@ export class GamesPort {
       const url = GamesPortEndpoints.deleteMyGameEndpoint.replace('{{id}}', gameId);
 
       const config = {
-        method: 'POST',
+        method: 'DELETE',
         url,
         headers: {
           accept: 'application/json',

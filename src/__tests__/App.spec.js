@@ -36,4 +36,23 @@ describe('App', () => {
     expect(wrapper.get('button').classes()).toContain('v-theme--light');
     wrapper.unmount();
   });
+
+  it('switches between light and dark themes', async () => {
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/', component: { template: '<p>Home</p>' } }],
+    });
+    await router.push('/');
+    await router.isReady();
+    const wrapper = mount(App, { global: { plugins: [vuetify, router] } });
+
+    expect(wrapper.get('.v-application').classes()).toContain('v-theme--light');
+    expect(wrapper.get('button').text()).toContain('Switch to dark mode');
+    await wrapper.get('button').trigger('click');
+    expect(wrapper.get('.v-application').classes()).toContain('v-theme--dark');
+    expect(wrapper.get('button').text()).toContain('Switch to light mode');
+    await wrapper.get('button').trigger('click');
+    expect(wrapper.get('.v-application').classes()).toContain('v-theme--light');
+    wrapper.unmount();
+  });
 });
