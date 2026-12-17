@@ -37,6 +37,11 @@ source maps and look for the original files under **Sources** (Chrome/Edge) or
 
 Use the toolbar button to switch between light and dark modes. The selection
 lasts until the page is reloaded.
+The app bar links to Home, Games, Sign in, and Sign up. Games requires signing in.
+On the Games page, choose a difficulty and select **New game** to create a
+puzzle. Hard and Evil games may take longer to generate.
+On the game screen, **Check game** checks and saves the current entries.
+**Main Screen** returns to saved games.
 
 ### Build for Local Debugging
 

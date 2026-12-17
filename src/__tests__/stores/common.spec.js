@@ -1,23 +1,33 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAdminStore } from '@/stores/adminStore';
+import { useGameStore } from '@/stores/gameStore';
 import { useServiceFailStore } from '@/stores/serviceFailStore';
+import { useSolutionStore } from '@/stores/solutionStore';
 import { useValueStore } from '@/stores/valuesStore';
 import commonUtilities from '@/stores/common';
 
 vi.mock('@/stores/adminStore', () => ({ useAdminStore: vi.fn() }));
+vi.mock('@/stores/gameStore', () => ({ useGameStore: vi.fn() }));
 vi.mock('@/stores/serviceFailStore', () => ({ useServiceFailStore: vi.fn() }));
+vi.mock('@/stores/solutionStore', () => ({ useSolutionStore: vi.fn() }));
 vi.mock('@/stores/valuesStore', () => ({ useValueStore: vi.fn() }));
 
 describe('clearStores', () => {
   let initializeAdmin;
+  let initializeGame;
+  let initializeSolution;
   let initializeServiceFail;
   let initializeValues;
 
   beforeEach(() => {
     initializeAdmin = vi.fn().mockResolvedValue(undefined);
+    initializeGame = vi.fn();
+    initializeSolution = vi.fn();
     initializeServiceFail = vi.fn();
     initializeValues = vi.fn().mockResolvedValue(undefined);
     vi.mocked(useAdminStore).mockReturnValue({ initializeStoreAsync: initializeAdmin });
+    vi.mocked(useGameStore).mockReturnValue({ initializeStore: initializeGame });
+    vi.mocked(useSolutionStore).mockReturnValue({ initializeStore: initializeSolution });
     vi.mocked(useServiceFailStore).mockReturnValue({ initializeStore: initializeServiceFail });
     vi.mocked(useValueStore).mockReturnValue({ initializeStoreAsync: initializeValues });
   });
@@ -62,6 +72,13 @@ describe('clearStores', () => {
     resolveValues();
     await clearing;
     expect(finished).toHaveBeenCalledOnce();
+  });
+
+  it('resets the game and solution stores so user game data is cleared', async () => {
+    await commonUtilities().clearStores();
+
+    expect(initializeGame).toHaveBeenCalledOnce();
+    expect(initializeSolution).toHaveBeenCalledOnce();
   });
 
   it('propagates an admin initialization failure without initializing later stores', async () => {

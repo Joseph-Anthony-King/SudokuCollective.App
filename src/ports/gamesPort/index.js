@@ -110,7 +110,7 @@ export class GamesPort {
           requestorId: adminStore.getUser().id,
           appId: import.meta.env.VITE_APP_ID,
           paginator: {},
-          payload: {},
+          payload: { userId: adminStore.getUser().id },
         },
       };
       return await axios(config);
@@ -156,6 +156,55 @@ export class GamesPort {
           paginator: {},
           payload: {
             sudokuCells: data.sudokuCells,
+          },
+        },
+      };
+      return await axios(config);
+    } catch (error) {
+      if (import.meta.env.NODE_ENV === 'development') {
+        console.error('error: ', error);
+      }
+      return error;
+    }
+  }
+
+  static async checkGameAsync(data, testErrorHandling) {
+    try {
+      if (testErrorHandling) {
+        throw new Error(`testErrorHandling is ${testErrorHandling}, testing error handling...`);
+      }
+
+      if (!data) {
+        throw new Error('No data provided for checkGameAsync');
+      }
+
+      if (data.sudokuCells.length !== 81) {
+        throw new Error('Invalid number of sudoku cells provided for checkGameAsync');
+      }
+
+      const adminStore = useAdminStore();
+
+      const url = GamesPortEndpoints.checkGameEndpoint.replace('{{id}}', data.gameId);
+
+      const config = {
+        method: 'PUT',
+        url,
+        headers: {
+          accept: 'application/json',
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*',
+          Authorization: `Bearer ${adminStore.getToken()}`,
+        },
+        data: {
+          license: import.meta.env.VITE_APP_LICENSE,
+          requestorId: adminStore.getUser().id,
+          appId: import.meta.env.VITE_APP_ID,
+          paginator: {},
+          payload: {
+            sudokuCells: data.sudokuCells.map((cell) => ({
+              ...cell,
+              displayedValue: cell.displayedValue === null ? 0 : cell.displayedValue,
+            })),
           },
         },
       };

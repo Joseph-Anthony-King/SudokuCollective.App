@@ -11,6 +11,36 @@ export const useValueStore = defineStore('valueStore', () => {
   const storeExpirationDate = ref(new Date());
   //#endregion
 
+  //#region Mutations
+  const setDifficulties = (value = null) => {
+    if (value !== null && !Array.isArray(value)) {
+      throw new Error('Difficulties must be null or an array');
+    }
+    difficulties.value = value;
+  };
+
+  const setReleaseEnvironments = (value = null) => {
+    if (value !== null && !Array.isArray(value)) {
+      throw new Error('Release environments must be null or an array');
+    }
+    releaseEnvironments.value = value;
+  };
+
+  const setSortValues = (value = null) => {
+    if (value !== null && !Array.isArray(value)) {
+      throw new Error('Sort values must be null or an array');
+    }
+    sortValues.value = value;
+  };
+
+  const setTimeFrames = (value = null) => {
+    if (value !== null && !Array.isArray(value)) {
+      throw new Error('Time frames must be null or an array');
+    }
+    timeFrames.value = value;
+  };
+  //#endregion
+
   //#region Getters
   const getDifficulties = computed(() =>
     difficulties.value !== null ? toRaw(difficulties.value) : [],
@@ -62,6 +92,10 @@ export const useValueStore = defineStore('valueStore', () => {
     getReleaseEnvironments,
     getSortValues,
     getTimeFrames,
+    setDifficulties,
+    setReleaseEnvironments,
+    setSortValues,
+    setTimeFrames,
     initializeStoreAsync,
   };
 });

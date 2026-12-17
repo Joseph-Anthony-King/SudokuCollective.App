@@ -91,6 +91,71 @@ describe('adminStore', () => {
     expect(store.getStoreExpirationDate()).toEqual(expiration);
   });
 
+  it('accepts null or a User when setting the user', () => {
+    store.setUser(null);
+    expect(store.getUser()).toBeNull();
+
+    const user = new User(7);
+    store.setUser(user);
+    expect(store.getUser()).toEqual(user);
+  });
+
+  it('rejects a value that is not null or a User when setting the user', () => {
+    store.setUser(new User(7));
+
+    expect(() => store.setUser({ id: 7 })).toThrow('User must be null or an instance of User');
+    expect(() => store.setUser('user')).toThrow('User must be null or an instance of User');
+    expect(store.getUser().id).toBe(7);
+  });
+
+  it.each([
+    ['setToken', 'getToken', 'token', 42, 'Token must be null or a string'],
+    [
+      'setTokenExpirationDate',
+      'getTokenExpirationDate',
+      new Date('2026-01-01T00:00:00Z'),
+      '2026-01-01',
+      'Token expiration date must be null or a Date',
+    ],
+    ['setRedirectUrl', 'getRedirectUrl', '/games', 7, 'Redirect URL must be null or a string'],
+    [
+      'setDifficulties',
+      'getDifficulties',
+      ['easy'],
+      'easy',
+      'Difficulties must be null or an array',
+    ],
+    [
+      'setReleaseEnvironments',
+      'getReleaseEnvironments',
+      ['production'],
+      'production',
+      'Release environments must be null or an array',
+    ],
+    ['setSortValues', 'getSortValues', ['name'], 'name', 'Sort values must be null or an array'],
+    ['setTimeFrames', 'getTimeFrames', ['week'], 'week', 'Time frames must be null or an array'],
+    [
+      'setStoreExpirationDate',
+      'getStoreExpirationDate',
+      new Date('2026-01-01T00:00:00Z'),
+      1767225600000,
+      'Store expiration date must be null or a Date',
+    ],
+    ['setMessage', 'getMessage', 'Hello!', {}, 'Message must be null or a string'],
+  ])(
+    '%s accepts a valid value or null and rejects any other value',
+    (setter, getter, valid, invalid, message) => {
+      store[setter](valid);
+      expect(store[getter]()).toEqual(valid);
+
+      store[setter](null);
+      expect(store[getter]()).toBeNull();
+
+      expect(() => store[setter](invalid)).toThrow(message);
+      expect(store[getter]()).toBeNull();
+    },
+  );
+
   it('propagates initialization failures', async () => {
     const error = new Error('Initialization failed');
     vi.mocked(AdminService.getHelloWorldAsync).mockRejectedValue(error);
