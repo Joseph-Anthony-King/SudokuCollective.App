@@ -100,4 +100,27 @@ describe('valueStore', () => {
     await expect(store.initializeStoreAsync()).rejects.toBe(error);
     expect(store.storeExpirationDate).toEqual(expiration);
   });
+
+  it.each([
+    ['setDifficulties', 'getDifficulties', 'Difficulties must be null or an array'],
+    [
+      'setReleaseEnvironments',
+      'getReleaseEnvironments',
+      'Release environments must be null or an array',
+    ],
+    ['setSortValues', 'getSortValues', 'Sort values must be null or an array'],
+    ['setTimeFrames', 'getTimeFrames', 'Time frames must be null or an array'],
+  ])('%s accepts arrays and null and rejects other values', (setter, getter, message) => {
+    const list = [{ id: 1 }];
+
+    store[setter](list);
+    expect(store[getter]).toEqual(list);
+
+    expect(() => store[setter]('invalid')).toThrow(message);
+    expect(() => store[setter]({})).toThrow(message);
+    expect(store[getter]).toEqual(list);
+
+    store[setter](null);
+    expect(store[getter]).toEqual([]);
+  });
 });

@@ -16,12 +16,21 @@ export const useServiceFailStore = defineStore('serviceFailStore', () => {
 
   //#region Mutations
   const updateIsSuccess = (success = null) => {
+    if (success !== null && typeof success !== 'boolean') {
+      throw new Error('Success must be null or a boolean');
+    }
     isSuccess.value = success;
   };
   const updateServiceMessage = (param = null) => {
+    if (param !== null && typeof param !== 'string') {
+      throw new Error('Service message must be null or a string');
+    }
     serviceMessage.value = param;
   };
   const updateStatusCode = (code = 0) => {
+    if (typeof code !== 'number') {
+      throw new Error('Status code must be a number');
+    }
     statusCode.value = code;
   };
   //#endregion

@@ -36,34 +36,64 @@ export const useAdminStore = defineStore(
     //#endregion
 
     //#region Mutations
-    const setUser = (value) => {
+    const setUser = (value = null) => {
+      if (value !== null && !(value instanceof User)) {
+        throw new Error('User must be null or an instance of User');
+      }
       user.value = value;
     };
     const setToken = (value) => {
+      if (value !== null && typeof value !== 'string') {
+        throw new Error('Token must be null or a string');
+      }
       token.value = value;
     };
-    const setTokenExpirationDate = (value) => {
+    const setTokenExpirationDate = (value = null) => {
+      if (value !== null && !(value instanceof Date)) {
+        throw new Error('Token expiration date must be null or a Date');
+      }
       tokenExpirationDate.value = value;
     };
-    const setRedirectUrl = (value) => {
+    const setRedirectUrl = (value = null) => {
+      if (value !== null && typeof value !== 'string') {
+        throw new Error('Redirect URL must be null or a string');
+      }
       redirectUrl.value = value;
     };
-    const setDifficulties = (value) => {
+    const setDifficulties = (value = null) => {
+      if (value !== null && !Array.isArray(value)) {
+        throw new Error('Difficulties must be null or an array');
+      }
       difficulties.value = value;
     };
-    const setReleaseEnvironments = (value) => {
+    const setReleaseEnvironments = (value = null) => {
+      if (value !== null && !Array.isArray(value)) {
+        throw new Error('Release environments must be null or an array');
+      }
       releaseEnvironments.value = value;
     };
-    const setSortValues = (value) => {
+    const setSortValues = (value = null) => {
+      if (value !== null && !Array.isArray(value)) {
+        throw new Error('Sort values must be null or an array');
+      }
       sortValues.value = value;
     };
-    const setTimeFrames = (value) => {
+    const setTimeFrames = (value = null) => {
+      if (value !== null && !Array.isArray(value)) {
+        throw new Error('Time frames must be null or an array');
+      }
       timeFrames.value = value;
     };
-    const setStoreExpirationDate = (value) => {
+    const setStoreExpirationDate = (value = null) => {
+      if (value !== null && !(value instanceof Date)) {
+        throw new Error('Store expiration date must be null or a Date');
+      }
       storeExpirationDate.value = value;
     };
-    const setMessage = (value) => {
+    const setMessage = (value = null) => {
+      if (value !== null && typeof value !== 'string') {
+        throw new Error('Message must be null or a string');
+      }
       message.value = value;
     };
     //#endregion
