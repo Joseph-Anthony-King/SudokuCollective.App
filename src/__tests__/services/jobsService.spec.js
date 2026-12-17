@@ -22,10 +22,10 @@ describe('JobsService', () => {
   });
 
   describe('getJobAsync', () => {
-    it('rejects a job ID that is not a number without calling the port', async () => {
-      await expect(JobsService.getJobAsync('job-1')).resolves.toEqual({
+    it('rejects an empty job ID without calling the port', async () => {
+      await expect(JobsService.getJobAsync('')).resolves.toEqual({
         isSuccess: false,
-        message: 'Job ID must be a number',
+        message: 'Job ID must be a non-empty string or number',
       });
       expect(JobsPort.getJobAsync).not.toHaveBeenCalled();
     });
@@ -35,11 +35,20 @@ describe('JobsService', () => {
         data: { isSuccess: true, message: 'Done', payload: [{ rows: [] }] },
       });
 
-      await expect(JobsService.getJobAsync(1)).resolves.toEqual({
+      await expect(JobsService.getJobAsync('job-1')).resolves.toEqual({
         isSuccess: true,
         message: 'Done',
         payload: [{ rows: [] }],
       });
+      expect(JobsPort.getJobAsync).toHaveBeenCalledWith('job-1');
+    });
+
+    it('continues to accept numeric job IDs', async () => {
+      vi.mocked(JobsPort.getJobAsync).mockResolvedValue({
+        data: { isSuccess: true, message: 'Done', payload: [] },
+      });
+
+      expect((await JobsService.getJobAsync(1)).isSuccess).toBe(true);
       expect(JobsPort.getJobAsync).toHaveBeenCalledWith(1);
     });
 
@@ -47,7 +56,7 @@ describe('JobsService', () => {
       const response = { status: 404, data: { isSuccess: false, message: 'Not found' } };
       vi.mocked(JobsPort.getJobAsync).mockResolvedValue({ response });
 
-      await expect(JobsService.getJobAsync(1)).resolves.toEqual({
+      await expect(JobsService.getJobAsync('job-1')).resolves.toEqual({
         isSuccess: false,
         message: 'Not found',
       });
@@ -56,10 +65,10 @@ describe('JobsService', () => {
   });
 
   describe('waitForJobAsync', () => {
-    it('rejects a job ID that is not a number without polling', async () => {
-      await expect(JobsService.waitForJobAsync('job-1', 0, 3)).resolves.toEqual({
+    it('rejects a missing job ID without polling', async () => {
+      await expect(JobsService.waitForJobAsync('', 0, 3)).resolves.toEqual({
         isSuccess: false,
-        message: 'Job ID must be a number',
+        message: 'Job ID must be a non-empty string or number',
       });
       expect(JobsPort.pollJobAsync).not.toHaveBeenCalled();
     });
@@ -72,19 +81,19 @@ describe('JobsService', () => {
         data: { isSuccess: true, message: 'Done', payload: [{ id: 1 }] },
       });
 
-      await expect(JobsService.waitForJobAsync(1, 0, 5)).resolves.toEqual({
+      await expect(JobsService.waitForJobAsync('job-1', 0, 5)).resolves.toEqual({
         isSuccess: true,
         message: 'Done',
         payload: [{ id: 1 }],
       });
       expect(JobsPort.pollJobAsync).toHaveBeenCalledTimes(2);
-      expect(JobsPort.getJobAsync).toHaveBeenCalledOnce();
+      expect(JobsPort.getJobAsync).toHaveBeenCalledWith('job-1');
     });
 
     it('returns a failure when the job does not complete within the poll limit', async () => {
       vi.mocked(JobsPort.pollJobAsync).mockResolvedValue({ data: { isSuccess: false } });
 
-      await expect(JobsService.waitForJobAsync(1, 0, 3)).resolves.toEqual({
+      await expect(JobsService.waitForJobAsync('1', 0, 3)).resolves.toEqual({
         isSuccess: false,
         message: 'Job 1 did not complete after 3 polls.',
       });
@@ -100,7 +109,7 @@ describe('JobsService', () => {
         })
         .mockResolvedValueOnce({ data: { isSuccess: false, message } });
 
-      await expect(JobsService.waitForJobAsync(1, 0, 60)).resolves.toEqual({
+      await expect(JobsService.waitForJobAsync('1', 0, 60)).resolves.toEqual({
         isSuccess: false,
         message,
       });
@@ -111,7 +120,7 @@ describe('JobsService', () => {
     it('reports a rejected poll request', async () => {
       vi.mocked(JobsPort.pollJobAsync).mockRejectedValue(new Error('Lost connection'));
 
-      await expect(JobsService.waitForJobAsync(1, 0, 3)).resolves.toEqual({
+      await expect(JobsService.waitForJobAsync('1', 0, 3)).resolves.toEqual({
         isSuccess: false,
         message: 'Lost connection',
       });

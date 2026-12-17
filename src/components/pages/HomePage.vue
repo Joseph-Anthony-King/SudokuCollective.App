@@ -1,36 +1,34 @@
 <template>
-  <h1>{{ getMessage }}</h1>
-  <h1>
-    {{ message }}
-  </h1>
+  <v-container
+    max-width="720"
+    class="py-8">
+    <h1>Welcome to Sudoku Collective</h1>
+    <p class="mt-4">Sign in or create an account to access your Sudoku games.</p>
+    <div class="d-flex flex-wrap ga-3 mt-6">
+      <v-btn
+        to="/login"
+        color="primary"
+        >Sign in</v-btn
+      >
+      <v-btn
+        to="/signup"
+        variant="outlined"
+        >Sign up</v-btn
+      >
+    </div>
+  </v-container>
 </template>
 
 <script setup lang="js">
-  import { onMounted, ref, computed } from 'vue';
+  import { onMounted } from 'vue';
   import { useAdminStore } from '@/stores/adminStore';
 
   const adminStore = useAdminStore();
-  const message = ref('Vue Sudoku');
-  const updateMessageStrings = [
-    'Vue Sudoku',
-    'Vue Sudoku.',
-    'Vue Sudoku..',
-    'Vue Sudoku...',
-    'Vue Sudoku... Coming Soon!',
-  ];
-  let index = 1;
-
-  const getMessage = computed(() => adminStore.getMessage());
-
-  const updateMessage = () => {
-    setInterval(() => {
-      message.value = updateMessageStrings[index];
-      index = index === updateMessageStrings.length - 1 ? 0 : index + 1;
-    }, 1000);
-  };
 
   onMounted(async () => {
-    updateMessage();
+    if (adminStore.getUser()?.isLoggedIn) {
+      return;
+    }
     try {
       await adminStore.initializeStoreAsync();
     } catch (error) {
@@ -38,9 +36,3 @@
     }
   });
 </script>
-
-<style scoped>
-  h1 {
-    margin-left: 1rem;
-  }
-</style>

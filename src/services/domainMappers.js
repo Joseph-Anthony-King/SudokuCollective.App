@@ -46,7 +46,38 @@ const toSudokuCell = (cell) =>
     cell.displayedValue,
     cell.hidden,
     cell.sudokuMatrixId,
+    cell.index,
   );
+
+const hasCompleteCoordinates = (cells) =>
+  cells.length === 81 &&
+  cells.every(
+    (cell) =>
+      Number.isInteger(cell.row) &&
+      cell.row >= 1 &&
+      cell.row <= 9 &&
+      Number.isInteger(cell.column) &&
+      cell.column >= 1 &&
+      cell.column <= 9,
+  ) &&
+  new Set(cells.map((cell) => `${cell.row}:${cell.column}`)).size === 81;
+
+const normalizeCells = (cells) => {
+  let result = cells;
+  if (cells.length === 162) {
+    const placeholders = cells.filter(
+      (cell) => cell.id === 0 && cell.value === 0 && cell.hidden === true,
+    );
+    const saved = cells.filter((cell) => Number.isInteger(cell.id) && cell.id > 0);
+    // The API can include its constructor's blank cells alongside the saved cells.
+    if (hasCompleteCoordinates(placeholders) && hasCompleteCoordinates(saved)) {
+      result = saved;
+    }
+  }
+  return hasCompleteCoordinates(result)
+    ? [...result].sort((a, b) => a.row - b.row || a.column - b.column)
+    : result;
+};
 
 export const toGame = (source) => {
   const matrix = source.sudokuMatrix;
@@ -55,7 +86,7 @@ export const toGame = (source) => {
         matrix.id,
         matrix.difficultyId,
         matrix.difficulty,
-        (matrix.sudokuCells || []).map(toSudokuCell),
+        normalizeCells(matrix.sudokuCells || []).map(toSudokuCell),
       )
     : undefined;
 

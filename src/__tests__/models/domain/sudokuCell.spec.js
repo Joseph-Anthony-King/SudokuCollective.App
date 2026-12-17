@@ -5,6 +5,7 @@ describe('SudokuCell', () => {
   it('initializes an empty cell with default values', () => {
     expect(new SudokuCell()).toEqual({
       id: 0,
+      index: 0,
       column: 0,
       region: 0,
       row: 0,
@@ -16,8 +17,9 @@ describe('SudokuCell', () => {
   });
 
   it('assigns supplied values to their corresponding properties', () => {
-    expect(new SudokuCell(12, 3, 4, 5, 6, 7, true, 89)).toEqual({
+    expect(new SudokuCell(12, 3, 4, 5, 6, 7, true, 89, 39)).toEqual({
       id: 12,
+      index: 39,
       column: 3,
       region: 4,
       row: 5,

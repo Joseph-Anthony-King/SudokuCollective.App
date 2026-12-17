@@ -110,6 +110,12 @@ export class GamesService {
       if (import.meta.env.NODE_ENV === 'development') {
         console.error('error: ', error);
       }
+      if (
+        error.response?.status === 404 &&
+        error.response.data?.message === 'Status Code 404: Games were not found.'
+      ) {
+        return { isSuccess: true, message: error.response.data.message, games: [] };
+      }
       if (error.response !== undefined) {
         result.isSuccess = error.response.data.isSuccess;
         result.message = error.response.data.message;

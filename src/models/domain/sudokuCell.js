@@ -8,8 +8,10 @@ export class SudokuCell {
     displayedValue = null,
     hidden = false,
     sudokuMatrixId = 0,
+    index = 0,
   ) {
     this.id = id || 0;
+    this.index = index || 0;
     this.column = column || 0;
     this.region = region || 0;
     this.row = row || 0;

@@ -1,10 +1,12 @@
 import { JobsPort } from '@/ports/jobsPort';
 import { StaticServiceMethods } from '@/services/common';
-import { isNumber } from 'vuetify/lib/util/v0.mjs';
 
 const sleepAsync = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 const TERMINAL_FAILURE_STATES = ['failed', 'deleted'];
+const isValidJobId = (id) =>
+  (typeof id === 'string' && id.trim().length > 0) ||
+  (typeof id === 'number' && Number.isFinite(id));
 
 // Poll messages end with "... with status <state>." (see JobsMessages in the API).
 const getJobStatus = (message = '') => message.match(/with status (\w+)/i)?.[1].toLowerCase();
@@ -14,8 +16,8 @@ export class JobsService {
     const result = {};
 
     try {
-      if (!isNumber(jobId)) {
-        throw new Error('Job ID must be a number');
+      if (!isValidJobId(jobId)) {
+        throw new Error('Job ID must be a non-empty string or number');
       }
 
       const jobResponse = await JobsPort.getJobAsync(jobId);
@@ -51,8 +53,8 @@ export class JobsService {
     const result = {};
 
     try {
-      if (!isNumber(jobId)) {
-        throw new Error('Job ID must be a number');
+      if (!isValidJobId(jobId)) {
+        throw new Error('Job ID must be a non-empty string or number');
       }
 
       for (let poll = 0; poll < maxPolls; poll++) {

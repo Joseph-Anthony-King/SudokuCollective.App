@@ -158,6 +158,31 @@ describe('GamesService', () => {
         message: 'Offline',
       });
     });
+
+    it('treats the API no-games response as an empty list', async () => {
+      const message = 'Status Code 404: Games were not found.';
+      vi.mocked(GamesPort.getMyGamesAsync).mockResolvedValue({
+        response: { status: 404, data: { isSuccess: false, message } },
+      });
+
+      await expect(GamesService.getMyGamesAsync()).resolves.toEqual({
+        isSuccess: true,
+        message,
+        games: [],
+      });
+      expect(StaticServiceMethods.processFailedResponse).not.toHaveBeenCalled();
+    });
+
+    it('preserves other 404 errors instead of treating them as empty lists', async () => {
+      const response = {
+        status: 404,
+        data: { isSuccess: false, message: 'Status Code 404: Request is invalid.' },
+      };
+      vi.mocked(GamesPort.getMyGamesAsync).mockResolvedValue({ response });
+
+      await expect(GamesService.getMyGamesAsync()).resolves.toEqual(response.data);
+      expect(StaticServiceMethods.processFailedResponse).toHaveBeenCalledWith(response);
+    });
   });
 
   describe('updateMyGameAsync', () => {
@@ -193,10 +218,12 @@ describe('GamesService', () => {
         data: { isSuccess: true, message: 'Checked' },
       });
 
-      await expect(GamesService.checkGameAsync({ gameId: 11 })).resolves.toEqual({
+      const request = { gameId: 11, sudokuCells: [{ id: 1, displayedValue: 3 }] };
+      await expect(GamesService.checkGameAsync(request)).resolves.toEqual({
         isSuccess: true,
         message: 'Checked',
       });
+      expect(GamesPort.checkGameAsync).toHaveBeenCalledWith(request);
     });
 
     it('rejects missing data without calling the port', async () => {

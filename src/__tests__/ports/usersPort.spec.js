@@ -84,7 +84,7 @@ describe('UsersPort', () => {
     await UsersPort.getConfirmEmailAsync('abc');
     expect(axios).toHaveBeenCalledWith({
       method: 'GET',
-      url: 'https://api.example.test/api/v1/users/ConfirmEmail/abc',
+      url: 'https://api.example.test/api/v1/users/confirmemail/abc',
       headers: anonymousHeaders,
     });
   });
@@ -95,7 +95,7 @@ describe('UsersPort', () => {
     await UsersPort.postRequestPasswordResetAsync('joe@example.test');
     expect(axios).toHaveBeenCalledWith({
       method: 'POST',
-      url: 'https://api.example.test/api/v1/users/RequestPasswordReset',
+      url: 'https://api.example.test/api/v1/users/requestpasswordreset',
       headers: anonymousHeaders,
       data: { license: 'request-license', email: 'joe@example.test' },
     });
@@ -107,7 +107,7 @@ describe('UsersPort', () => {
     await UsersPort.putResetPasswordAsync('abc', 'new-secret');
     expect(axios).toHaveBeenCalledWith({
       method: 'PUT',
-      url: 'https://api.example.test/api/v1/users/ResetPassword/abc',
+      url: 'https://api.example.test/api/v1/users/resetpassword/abc',
       headers: anonymousHeaders,
       data: { newPassword: 'new-secret' },
     });
@@ -119,7 +119,7 @@ describe('UsersPort', () => {
     await UsersPort.putResendPasswordResetAsync(7);
     expect(axios).toHaveBeenCalledWith({
       method: 'PUT',
-      url: 'https://api.example.test/api/v1/users/ResendPasswordReset',
+      url: 'https://api.example.test/api/v1/users/resendpasswordreset',
       headers: anonymousHeaders,
       data: { userId: 7, appId: '42' },
     });

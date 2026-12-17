@@ -25,6 +25,7 @@ const userSource = {
 
 const cellSource = (id) => ({
   id,
+  index: 19,
   column: 1,
   region: 2,
   row: 3,
@@ -99,6 +100,48 @@ describe('domainMappers', () => {
   });
 
   describe('toGame', () => {
+    it('removes constructor placeholders from a loaded matrix and orders saved cells', () => {
+      const placeholders = Array.from({ length: 81 }, (_, index) => ({
+        id: 0,
+        row: Math.floor(index / 9) + 1,
+        column: (index % 9) + 1,
+        value: 0,
+        hidden: true,
+        sudokuMatrixId: 9,
+      }));
+      const saved = placeholders
+        .map((cell, index) => ({
+          ...cell,
+          id: index + 1,
+          value: (index % 9) + 1,
+          hidden: false,
+          sudokuMatrixId: 9,
+        }))
+        .reverse();
+      const game = toGame({
+        ...gameSource,
+        sudokuMatrix: { ...gameSource.sudokuMatrix, sudokuCells: [...placeholders, ...saved] },
+      });
+
+      expect(game.sudokuMatrix.sudokuCells).toHaveLength(81);
+      expect(game.sudokuMatrix.sudokuCells.map((cell) => cell.id)).toEqual(
+        Array.from({ length: 81 }, (_, index) => index + 1),
+      );
+      expect(game.sudokuMatrix.firstRow.map((cell) => cell.id)).toEqual(
+        Array.from({ length: 9 }, (_, index) => index + 1),
+      );
+    });
+
+    it('does not silently discard malformed duplicate cells', () => {
+      const cells = Array.from({ length: 162 }, (_, index) => cellSource(index + 1));
+      const game = toGame({
+        ...gameSource,
+        sudokuMatrix: { ...gameSource.sudokuMatrix, sudokuCells: cells },
+      });
+
+      expect(game.sudokuMatrix.sudokuCells).toHaveLength(162);
+    });
+
     it('maps the game and its sudoku matrix and cells', () => {
       const game = toGame(gameSource);
 
@@ -123,6 +166,7 @@ describe('domainMappers', () => {
       expect(game.sudokuMatrix.sudokuCells[0]).toBeInstanceOf(SudokuCell);
       expect(game.sudokuMatrix.sudokuCells[0]).toMatchObject({
         id: 1,
+        index: 19,
         column: 1,
         region: 2,
         row: 3,

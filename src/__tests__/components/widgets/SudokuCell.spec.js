@@ -34,6 +34,7 @@ describe('SudokuCell', () => {
 
     expect(input.element.value).toBe('7');
     expect(input.element.readOnly).toBe(true);
+    expect(wrapper.classes()).toContain('sudoku-cell--readonly');
 
     await wrapper.setProps({ sudokuCell: new SudokuCellModel(2, 1, 1, 1, 9) });
     expect(input.element.value).toBe('9');
@@ -41,6 +42,21 @@ describe('SudokuCell', () => {
     await wrapper.setProps({ sudokuCell: new SudokuCellModel(3, 1, 1, 1, 4, null, true) });
     expect(input.element.value).toBe('');
     expect(input.element.readOnly).toBe(false);
+    expect(wrapper.classes()).not.toContain('sudoku-cell--readonly');
+
+    await wrapper.setProps({ sudokuCell: new SudokuCellModel(4, 1, 1, 1, 5) });
+    expect(input.element.readOnly).toBe(true);
+    expect(wrapper.classes()).toContain('sudoku-cell--readonly');
+  });
+
+  it('only includes editable cells in the tab order as the cell changes', async () => {
+    const input = mountCell(new SudokuCellModel(1, 1, 1, 1, 7));
+
+    expect(input.element.tabIndex).toBe(-1);
+    await wrapper.setProps({ sudokuCell: new SudokuCellModel(2, 1, 1, 1, 4, null, true) });
+    expect(input.element.tabIndex).toBe(0);
+    await wrapper.setProps({ sudokuCell: new SudokuCellModel(3, 1, 1, 1, 5) });
+    expect(input.element.tabIndex).toBe(-1);
   });
 
   it('updates and clears the shared matrix cell without changing its solution', async () => {
@@ -66,10 +82,10 @@ describe('SudokuCell', () => {
 
     await input.setValue('10');
     expect(cell.displayedValue).toBe(4);
-    expect(input.element.value).toBe('');
+    expect(input.element.value).toBe('4');
     await input.setValue('0');
     expect(cell.displayedValue).toBe(4);
-    expect(input.element.value).toBe('');
+    expect(input.element.value).toBe('4');
 
     await input.setValue('5');
     expect(cell.displayedValue).toBe(5);

@@ -110,7 +110,7 @@ export class GamesPort {
           requestorId: adminStore.getUser().id,
           appId: import.meta.env.VITE_APP_ID,
           paginator: {},
-          payload: {},
+          payload: { userId: adminStore.getUser().id },
         },
       };
       return await axios(config);
@@ -184,7 +184,7 @@ export class GamesPort {
 
       const adminStore = useAdminStore();
 
-      const url = GamesPortEndpoints.checkGameEndpoint.replace('{{id}}', data.id);
+      const url = GamesPortEndpoints.checkGameEndpoint.replace('{{id}}', data.gameId);
 
       const config = {
         method: 'PUT',
@@ -201,7 +201,10 @@ export class GamesPort {
           appId: import.meta.env.VITE_APP_ID,
           paginator: {},
           payload: {
-            sudokuCells: data.sudokuCells,
+            sudokuCells: data.sudokuCells.map((cell) => ({
+              ...cell,
+              displayedValue: cell.displayedValue === null ? 0 : cell.displayedValue,
+            })),
           },
         },
       };
