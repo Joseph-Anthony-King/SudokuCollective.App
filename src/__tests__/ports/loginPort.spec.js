@@ -30,9 +30,9 @@ describe('LoginPort', () => {
     const response = { data: { token: 'abc' } };
     vi.mocked(axios).mockResolvedValue(response);
 
-    await expect(
-      LoginPort.postLoginAsync({ userName: 'joe', password: 'secret' }),
-    ).resolves.toBe(response);
+    await expect(LoginPort.postLoginAsync({ userName: 'joe', password: 'secret' })).resolves.toBe(
+      response,
+    );
     expect(axios).toHaveBeenCalledWith({
       method: 'POST',
       url: 'https://api.example.test/api/v1/login',
@@ -48,16 +48,16 @@ describe('LoginPort', () => {
     await expect(LoginPort.postConfirmUserNameAsync('joe@example.test')).resolves.toBe(response);
     expect(axios).toHaveBeenCalledWith({
       method: 'POST',
-      url: 'https://api.example.test/api/v1/login/ConfirmUserName',
+      url: 'https://api.example.test/api/v1/login/confirmUserName',
       headers,
       data: { license: 'request-license', email: 'joe@example.test' },
     });
   });
 
   it('returns the requested test error without making a request', async () => {
-    await expect(LoginPort.postLoginAsync({ userName: 'joe', password: 'x' }, true)).resolves.toEqual(
-      new Error('testErrorHandling is true, testing error handling...'),
-    );
+    await expect(
+      LoginPort.postLoginAsync({ userName: 'joe', password: 'x' }, true),
+    ).resolves.toEqual(new Error('testErrorHandling is true, testing error handling...'));
     expect(axios).not.toHaveBeenCalled();
   });
 

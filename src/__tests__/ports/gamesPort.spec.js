@@ -47,7 +47,7 @@ const methods = [
     name: 'checkGameAsync',
     invoke: (port, forced) => port.checkGameAsync({ id: 23, sudokuCells: cells }, forced),
     method: 'PUT',
-    path: 'api/v1/games/23/Check',
+    path: 'api/v1/games/23/check',
     payload: { sudokuCells: cells },
   },
 ];

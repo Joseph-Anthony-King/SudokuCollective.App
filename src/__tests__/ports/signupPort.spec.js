@@ -55,7 +55,7 @@ describe('SignupPort', () => {
     await expect(SignupPort.putResendEmailConfirmationAsync(7)).resolves.toBe(response);
     expect(axios).toHaveBeenCalledWith({
       method: 'PUT',
-      url: 'https://api.example.test/api/v1/signup/ResendEmailConfirmation',
+      url: 'https://api.example.test/api/v1/signup/resendEmailConfirmation',
       headers,
       data: { license: 'request-license', requestorId: 7, appId: '42' },
     });

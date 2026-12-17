@@ -54,7 +54,7 @@ describe('SolutionsPort', () => {
     await expect(SolutionsPort.postSolveAsync(matrix)).resolves.toBe(response);
     expect(axios).toHaveBeenCalledWith({
       method: 'POST',
-      url: 'https://api.example.test/api/v1/solutions/Solve',
+      url: 'https://api.example.test/api/v1/solutions/solve',
       headers: anonymousHeaders,
       data: matrix,
     });
@@ -66,7 +66,7 @@ describe('SolutionsPort', () => {
     await SolutionsPort.getGenerateAsync();
     expect(axios).toHaveBeenCalledWith({
       method: 'GET',
-      url: 'https://api.example.test/api/v1/solutions/Generate',
+      url: 'https://api.example.test/api/v1/solutions/generate',
       headers: anonymousHeaders,
     });
   });

@@ -29,12 +29,12 @@ describe('JobsPort', () => {
     {
       name: 'getJobAsync',
       invoke: (jobId) => JobsPort.getJobAsync(jobId),
-      url: 'https://api.example.test/api/v1/jobs/Get?jobId=job-1',
+      url: 'https://api.example.test/api/v1/jobs/get?jobId=job-1',
     },
     {
       name: 'pollJobAsync',
       invoke: (jobId) => JobsPort.pollJobAsync(jobId),
-      url: 'https://api.example.test/api/v1/jobs/Poll?jobId=job-1',
+      url: 'https://api.example.test/api/v1/jobs/poll?jobId=job-1',
     },
   ])('$name sends an anonymous GET with the job id', async ({ invoke, url }) => {
     const response = { data: {} };
@@ -48,7 +48,7 @@ describe('JobsPort', () => {
     vi.mocked(axios).mockResolvedValue({ data: {} });
 
     await JobsPort.getJobAsync('a&b');
-    expect(axios.mock.calls[0][0].url).toBe('https://api.example.test/api/v1/jobs/Get?jobId=a%26b');
+    expect(axios.mock.calls[0][0].url).toBe('https://api.example.test/api/v1/jobs/get?jobId=a%26b');
   });
 
   it('returns the requested test error without making a request', async () => {

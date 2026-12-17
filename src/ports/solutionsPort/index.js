@@ -21,7 +21,10 @@ export class SolutionsPort {
         throw new Error(`testErrorHandling is ${testErrorHandling}, testing error handling...`);
       }
 
-      if (!matrix || !rowKeys.every((key) => Array.isArray(matrix[key]) && matrix[key].length === 9)) {
+      if (
+        !matrix ||
+        !rowKeys.every((key) => Array.isArray(matrix[key]) && matrix[key].length === 9)
+      ) {
         throw new Error('matrix must contain nine rows of nine values');
       }
 
